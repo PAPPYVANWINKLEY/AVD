@@ -8,7 +8,14 @@ const dialog = document.querySelector('#character-dialog');
 const search = document.querySelector('#search');
 const select = document.querySelector('#group-filter');
 const escapeHTML = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const imagePath = c => noImage.has(c.id)?null:`assets/${encodeURIComponent(imageNames[c.id]||c.name)}.webp`;
+const cloudflarePortraits = new Set(["jan","luca","haram","andre","marta","shiori","teresa","lucy","shanti","sea","ria","linxiao","madeline","hanbom","michael"]);
+const imagePath = c => {
+  if(noImage.has(c.id)) return null;
+  const folder = encodeURIComponent(imageNames[c.id] || c.name);
+  return cloudflarePortraits.has(c.id)
+    ? `https://i.cpvw.uk/AVD/${folder}/${encodeURIComponent('통상.webp')}`
+    : `assets/${folder}.webp`;
+};
 const imageLabel = () => '이미지 미등록';
 function portrait(c,lazy=true){const src=imagePath(c);return src?`<img src="${src}" alt="${escapeHTML(c.name)}" ${lazy?'loading="lazy"':''} decoding="async" width="1024" height="1024">`:`<div class="placeholder"><span class="placeholder-symbol" aria-hidden="true">${escapeHTML(c.name.slice(0,1))}</span><span class="placeholder-text">${imageLabel(c)}</span></div>`;}
 function card(c,index){const g=groupById.get(c.group);return `<button type="button" class="character-card" data-character="${c.id}" aria-label="${escapeHTML(c.name)} 상세 설정"><div class="portrait-wrap">${portrait(c)}<span class="portrait-index" aria-hidden="true">${String(index+1).padStart(2,'0')} / ${SIDE_NAMES[g.side]}</span>${c.watching?`<span class="portrait-tag">눈여겨보는 인간 · ${escapeHTML(c.watching)}</span>`:''}</div><div class="card-copy"><div class="card-topline"><h3>${escapeHTML(c.name)}</h3><span class="card-open" aria-hidden="true">↗</span></div><p class="card-role">${c.age?`${c.age}세 · `:''}${escapeHTML(c.role)}</p><div class="card-keywords">${c.keywords.map(t=>`<span>${escapeHTML(t)}</span>`).join('')}</div></div></button>`;}

@@ -1,4 +1,4 @@
-const imageNames = {jan:'얀',luca:'루카',haram:'하람',andre:'안드레',marta:'마르타',shiori:'시오리',teresa:'테레사',lucy:'루시',shanti:'샨티',sea:'세아',ria:'리아',linxiao:'린샤오',madeline:'매들린',hanbom:'한봄',mephistopheles:'메피스토텔레스'};
+const imageNames = {jan:'얀',luca:'루카',haram:'하람',andre:'안드레',marta:'마르타',shiori:'시오리',teresa:'테레사',lucy:'루시',shanti:'샨티',sea:'세아',ria:'리아',linxiao:'린샤오',madeline:'매들린',hanbom:'한봄',mephistopheles:'메피스토펠레스'};
 const noImage = new Set();
 const groupById = new Map(GROUPS.map(g=>[g.id,g]));
 const characterById = new Map(CHARACTERS.map(c=>[c.id,c]));
@@ -8,13 +8,10 @@ const dialog = document.querySelector('#character-dialog');
 const search = document.querySelector('#search');
 const select = document.querySelector('#group-filter');
 const escapeHTML = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cloudflarePortraits = new Set(["jan","luca","haram","andre","marta","shiori","teresa","lucy","shanti","sea","ria","linxiao","madeline","hanbom","michael"]);
 const imagePath = c => {
   if(noImage.has(c.id)) return null;
   const folder = encodeURIComponent(imageNames[c.id] || c.name);
-  return cloudflarePortraits.has(c.id)
-    ? `https://i.cpvw.uk/AVD/${folder}/${encodeURIComponent('통상.webp')}`
-    : `assets/${folder}.webp`;
+  return `https://i.cpvw.uk/AVD/${folder}/${encodeURIComponent('통상.webp')}`;
 };
 const imageLabel = () => '이미지 미등록';
 function portrait(c,lazy=true){const src=imagePath(c);return src?`<img src="${src}" alt="${escapeHTML(c.name)}" ${lazy?'loading="lazy"':''} decoding="async" width="1024" height="1024">`:`<div class="placeholder"><span class="placeholder-symbol" aria-hidden="true">${escapeHTML(c.name.slice(0,1))}</span><span class="placeholder-text">${imageLabel(c)}</span></div>`;}
